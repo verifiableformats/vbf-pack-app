@@ -43,7 +43,7 @@ fail with it.
 ## Check the pack
 
 With the verifier's `verify` command on the path, Node.js 20 or later, and a folder holding the packs it is checked
-with (`core`):
+with (`core`, and `food`, whose tables the examples list):
 
 ```sh
 PACKS=../packs node tools/check.mjs

@@ -13,6 +13,8 @@ env:
   VERIFIER_REV: 30206a8033e476193b522f94ace2da70933995d7
   # The core pack, from verifiableformats/vbf.
   CORE_REV: a7ca6195564dbf4a0db062c18bc159dd4627c945
+  # The food pack, from verifiableformats/vbf-pack-food.
+  FOOD_REV: a5672af576731a0483477d1e91df3cbc0b85904a
 
 jobs:
   check:
@@ -40,10 +42,16 @@ jobs:
           ref: ${{ env.CORE_REV }}
           path: deps/core
           sparse-checkout: packs/core
+      - uses: actions/checkout@v7
+        with:
+          repository: verifiableformats/vbf-pack-food
+          ref: ${{ env.FOOD_REV }}
+          path: deps/food
       - name: Gather the packs
         run: |
           mkdir packs
           mv deps/core/packs/core packs/core
+          mv deps/food packs/
       - run: node tools/check.mjs
         working-directory: pack
         env:
