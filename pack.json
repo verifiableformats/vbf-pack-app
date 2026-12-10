@@ -1,6 +1,7 @@
 {
   "id": "app",
   "version": "0.1.0",
+  "layer": "interface",
   "says": "Screens, the parts on them and their state: the interface every app is made of.",
   "depends": { "core": "0.1.0" },
   "kinds": {
