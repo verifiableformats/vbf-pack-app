@@ -13,8 +13,9 @@ drawn with the A2UI basic catalog ([Rendering](https://verifiableformats.org/vbf
 | `TextField`, `Choice`, `DateField`, `CheckBox`   | Fields, each bound to a value of the screen's state.       |
 | `Row`, `Column`, `Card`, `Tabs`                  | Containers that lay out other parts.                       |
 
-A screen's `state` names the values it keeps while it is open, each with a JSON Schema type and an optional `start`.
-Fields bind to them with a JSON Pointer, actions `set` them, and expressions read them as `state`. A list's action reads
+A screen's `state` names the values it keeps while it is open, each with a JSON Schema type and an optional `start`; a
+value without `start` starts empty: an empty text, `false`, `0`, an empty list or an empty object, by its type. Fields
+bind to them with a JSON Pointer, actions `set` them, and expressions read them as `state`. A list's action reads
 the chosen record as `item`. Every part but a screen may have `visible`, and buttons and fields `enabled`, each an
 expression; a field's `check` lists what its value must be, with the sentence shown when it is not.
 
