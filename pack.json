@@ -1,18 +1,43 @@
 {
   "id": "app",
   "version": "0.1.0",
-  "says": "Screens, texts, buttons and lists: the parts every app is made of.",
+  "says": "Screens, the parts on them and their state: the interface every app is made of.",
   "depends": { "core": "0.1.0" },
   "kinds": {
     "Screen": "kinds/Screen.schema.json",
     "Text": "kinds/Text.schema.json",
     "Button": "kinds/Button.schema.json",
-    "List": "kinds/List.schema.json"
+    "List": "kinds/List.schema.json",
+    "TextField": "kinds/TextField.schema.json",
+    "Choice": "kinds/Choice.schema.json",
+    "DateField": "kinds/DateField.schema.json",
+    "CheckBox": "kinds/CheckBox.schema.json",
+    "Row": "kinds/Row.schema.json",
+    "Column": "kinds/Column.schema.json",
+    "Card": "kinds/Card.schema.json",
+    "Tabs": "kinds/Tabs.schema.json",
+    "Image": "kinds/Image.schema.json"
   },
   "locate": [
     { "in": "app:Button", "at": "/on", "kind": "'core:Action'" },
-    { "in": "app:List", "at": "/on_select", "kind": "'core:Action'" }
+    { "in": "app:List", "at": "/on_select", "kind": "'core:Action'" },
+    { "at": "/parts/*/visible", "kind": "'core:Expression'" },
+    { "at": "/parts/*/enabled", "kind": "'core:Expression'" },
+    { "in": "app:Text", "at": "/value", "kind": "'core:Expression'" },
+    { "in": "app:Image", "at": "/src", "kind": "'core:Expression'" },
+    { "at": "/parts/*/check/*/must", "kind": "'core:Expression'" }
   ],
-  "values": [{ "name": "screens", "is": "root.parts.filter(p, p.kind == 'app:Screen')" }],
-  "phases": ["references"]
+  "values": [
+    { "name": "screens", "is": "root.parts.filter(p, p.kind == 'app:Screen')" },
+    { "name": "containers", "is": "['app:Row', 'app:Column', 'app:Card', 'app:Tabs']" }
+  ],
+  "phases": ["references"],
+  "graphs": [
+    {
+      "name": "up",
+      "nodes": "/parts/*",
+      "key": "self.id",
+      "edges": "root.parts.filter(p, (has(p.children) && self.id in p.children) || (has(p.tabs) && p.tabs.exists(t, t.child == self.id))).map(p, p.id)"
+    }
+  ]
 }

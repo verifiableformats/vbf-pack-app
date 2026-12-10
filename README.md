@@ -1,11 +1,26 @@
 # app
 
-Screens, texts, buttons and lists: the parts every app is made of, for the
-[Verifiable Build Format](https://verifiableformats.org/vbf/). Screens are drawn with the A2UI basic catalog
-([Rendering](https://verifiableformats.org/vbf/specification/v0/rendering)).
+Screens, the parts on them and their state: the interface every app is made of, for the
+[Verifiable Build Format](https://verifiableformats.org/vbf/). It is an interface pack: its parts show records of any
+kind and know nothing of any area ([Packs](https://verifiableformats.org/vbf/specification/v0/packs)). Screens are
+drawn with the A2UI basic catalog ([Rendering](https://verifiableformats.org/vbf/specification/v0/rendering)).
 
-Its rules keep an app whole: exactly one screen opens first and asks for no login, every other part sits on exactly one
-screen, screens are reached by going to them and never nested, and lists show entities the file declares.
+| Kinds                                            | What they are                                              |
+| ------------------------------------------------ | ---------------------------------------------------------- |
+| `Screen`                                         | A screen, its parts in order and its `state`.              |
+| `Text`, `Image`                                  | Words, fixed or computed, and pictures.                    |
+| `Button`, `List`                                 | An action, and the records of an entity, one row each.     |
+| `TextField`, `Choice`, `DateField`, `CheckBox`   | Fields, each bound to a value of the screen's state.       |
+| `Row`, `Column`, `Card`, `Tabs`                  | Containers that lay out other parts.                       |
+
+A screen's `state` names the values it keeps while it is open, each with a JSON Schema type and an optional `start`.
+Fields bind to them with a JSON Pointer, actions `set` them, and expressions read them as `state`. A list's action reads
+the chosen record as `item`. Every part but a screen may have `visible`, and buttons and fields `enabled`, each an
+expression; a field's `check` lists what its value must be, with the sentence shown when it is not.
+
+Its rules keep an app whole: exactly one screen opens first and asks for no login, every other part sits in exactly one
+screen or container and reaches a screen, screens are reached by going to them and never nested, fields and actions use
+only the names their screen's state declares, and lists and choices show entities the file declares.
 
 Specification: [the app pack](https://verifiableformats.org/vbf/specification/v0/parts#the-app-pack).
 
@@ -30,15 +45,21 @@ fail with it.
 
 | Code | The problem |
 | ---- | ----------- |
-| `app.shape` | A screen, text, button or list does not have the fields of its kind. |
+| `app.shape` | A part does not have the fields of its kind. |
 | `app.screen.start` | Exactly one screen must open first. |
 | `app.screen.start-public` | The screen that opens first asks for a login. |
 | `app.screen.role` | The screen is for a role the file does not have. |
 | `app.screen.child` | The screen shows a part that does not exist. |
 | `app.screen.child-screen` | The screen shows another screen inside it. |
-| `app.part.parent` | The part is not shown by exactly one screen. |
+| `app.part.parent` | The part is not shown by exactly one screen or container. |
+| `app.part.reach` | The part is on no screen: the parts that hold it never reach one. |
+| `app.container.child` | The container shows a part that does not exist, or a screen. |
+| `app.field.bind` | The field is bound to a name its screen's state does not declare. |
 | `app.action.screen` | The action goes to a part that is not a screen. |
+| `app.action.set` | The action sets a name the state of its screen does not declare. |
+| `app.action.with` | The action gives the next screen a value its state does not declare. |
 | `app.list.source` | The list shows an entity the file does not declare. |
+| `app.choice.source` | The choice offers records of an entity the file does not declare. |
 
 ## Check the pack
 

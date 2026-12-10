@@ -1,13 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Text",
-  "description": "Words on a screen.",
+  "description": "Words on a screen: fixed, or worked out from an expression.",
   "type": "object",
-  "required": ["id", "kind", "text"],
+  "required": ["id", "kind"],
   "additionalProperties": false,
   "properties": {
     "id": true,
     "kind": { "const": "app:Text" },
-    "text": { "type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S" }
-  }
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S" },
+    "value": { "type": "object", "description": "Words worked out when the screen shows." },
+    "visible": { "type": "object", "description": "Shown only while this expression is true." }
+  },
+  "oneOf": [{ "required": ["text"] }, { "required": ["value"] }]
 }

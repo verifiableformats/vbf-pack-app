@@ -49,9 +49,54 @@
     "strength": "craft",
     "target": "/parts/*",
     "phase": "references",
-    "check": "self.kind == 'app:Screen' || size(screens.filter(s, self.id in s.children)) == 1",
-    "says": "The part is not shown by exactly one screen.",
-    "origin": "VBF 0: every part but a screen sits on one screen, so nothing is lost or drawn twice."
+    "check": "self.kind == 'app:Screen' || size(root.parts.filter(p, (has(p.children) && self.id in p.children) || (has(p.tabs) && p.tabs.exists(t, t.child == self.id)))) == 1",
+    "says": "The part is not shown by exactly one screen or container.",
+    "origin": "VBF 0: every part but a screen sits in one place, so a renderer draws it once."
+  },
+  {
+    "id": "app.part.reach",
+    "strength": "craft",
+    "target": "/parts/*",
+    "phase": "references",
+    "check": "self.kind == 'app:Screen' || size(up[index]) == 0 || up[index].exists(j, root.parts[j].kind == 'app:Screen')",
+    "says": "The part is on no screen: the parts that hold it never reach one.",
+    "origin": "VBF 0: containers hold parts, and a screen holds the containers; a loop of containers is never shown."
+  },
+  {
+    "id": "app.action.set",
+    "strength": "craft",
+    "target": "core:Action",
+    "phase": "references",
+    "check": "!has(self.set) || up[int(path[0])].exists(j, root.parts[j].kind == 'app:Screen' && has(root.parts[j].state) && self.set.split('/')[1] in root.parts[j].state)",
+    "says": "The action sets a name the state of its screen does not declare.",
+    "origin": "VBF 0: an action sets the state of the screen it is on."
+  },
+  {
+    "id": "app.action.with",
+    "strength": "craft",
+    "target": "core:Action",
+    "phase": "references",
+    "check": "!has(self.go) || !has(self.with) || screens.exists(s, s.id == self.go && has(s.state) && self.with.all(n, n in s.state))",
+    "says": "The action gives the next screen a value its state does not declare.",
+    "origin": "VBF 0: a screen opens with values of its own state."
+  },
+  {
+    "id": "app.container.child",
+    "strength": "craft",
+    "target": "/parts/*",
+    "phase": "references",
+    "check": "!(self.kind in containers) || (has(self.children) ? self.children : self.tabs.map(t, t.child)).all(c, c in part_ids && !screens.exists(s, s.id == c))",
+    "says": "The container shows a part that does not exist, or a screen.",
+    "origin": "VBF 0: containers are linked to their parts by id, and screens are reached by going to them."
+  },
+  {
+    "id": "app.field.bind",
+    "strength": "craft",
+    "target": "/parts/*",
+    "phase": "references",
+    "check": "!has(self.bind) || up[index].exists(j, root.parts[j].kind == 'app:Screen' && has(root.parts[j].state) && self.bind.split('/')[1] in root.parts[j].state)",
+    "says": "The field is bound to a name its screen's state does not declare.",
+    "origin": "VBF 0: a field keeps its value in the state of the screen it is on."
   },
   {
     "id": "app.action.screen",
@@ -70,5 +115,14 @@
     "check": "has(root.data) && self.source in root.data",
     "says": "The list shows an entity the file does not declare.",
     "origin": "VBF 0: a list shows the records of one of the file's entities."
+  },
+  {
+    "id": "app.choice.source",
+    "strength": "craft",
+    "target": "app:Choice",
+    "phase": "references",
+    "check": "!has(self.source) || (has(root.data) && self.source in root.data)",
+    "says": "The choice offers records of an entity the file does not declare.",
+    "origin": "VBF 0: a choice among records names one of the file's entities."
   }
 ]

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Image",
+  "description": "A picture, with words for who cannot see it.",
+  "type": "object",
+  "required": ["id", "kind", "src", "alt"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Image" },
+    "src": { "type": "object", "description": "The address of the picture." },
+    "alt": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S" },
+    "visible": { "type": "object", "description": "Shown only while this expression is true." }
+  }
+}
