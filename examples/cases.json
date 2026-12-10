@@ -1,7 +1,11 @@
 {
   "description": "Examples of the app pack. Each file in pass/ has no problem; each file in fail/ has exactly the problems listed.",
   "cases": [
-    { "file": "pass/smallest.vbf.json", "valid": true, "note": "One screen with one text." },
+    {
+      "file": "pass/smallest.vbf.json",
+      "valid": true,
+      "note": "One screen with one text."
+    },
     {
       "file": "fail/screen-no-title.vbf.json",
       "valid": false,
@@ -73,6 +77,119 @@
       "valid": false,
       "problems": ["app.list.source"],
       "note": "A list of an entity the file does not declare."
+    },
+    {
+      "file": "pass/form.vbf.json",
+      "valid": true,
+      "note": "Tabs, a list, a form with checks, a choice of fixed options and of records, a date, a checkbox, an image shown on a condition, a computed text, and a screen opened with values of its state."
+    },
+    {
+      "file": "fail/field-bind-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.field.bind"],
+      "note": "A field bound to a name the screen's state does not declare."
+    },
+    {
+      "file": "fail/action-set-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.action.set"],
+      "note": "An action that sets a name the screen's state does not declare."
+    },
+    {
+      "file": "fail/action-with-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.action.with"],
+      "note": "Going to a screen with a value its state does not declare."
+    },
+    {
+      "file": "fail/container-child-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.container.child"],
+      "note": "A row that shows a part that does not exist."
+    },
+    {
+      "file": "fail/container-child-screen.vbf.json",
+      "valid": false,
+      "problems": ["app.container.child"],
+      "note": "A card that shows a screen inside it."
+    },
+    {
+      "file": "fail/part-reach.vbf.json",
+      "valid": false,
+      "problems": ["app.part.reach"],
+      "note": "Two columns that hold each other and are on no screen."
+    },
+    {
+      "file": "fail/part-two-holders.vbf.json",
+      "valid": false,
+      "problems": ["app.part.parent"],
+      "note": "A field shown by a column and by a card."
+    },
+    {
+      "file": "fail/choice-source-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.choice.source"],
+      "note": "A choice among records of an entity the file does not declare."
+    },
+    {
+      "file": "fail/choice-options-and-source.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A choice with fixed options and records at once."
+    },
+    {
+      "file": "fail/field-check-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A field check whose expression does not parse."
+    },
+    {
+      "file": "fail/visible-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A part shown on a condition that does not parse."
+    },
+    {
+      "file": "fail/enabled-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A button enabled on a condition that does not parse."
+    },
+    {
+      "file": "fail/text-and-value.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A text with fixed words and a computed value at once."
+    },
+    {
+      "file": "fail/state-type-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A state value of a type JSON Schema does not have."
+    },
+    {
+      "file": "fail/tabs-one.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "Tabs with a single tab."
+    },
+    {
+      "file": "fail/image-no-alt.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "An image without words for who cannot see it."
+    },
+    {
+      "file": "fail/screen-visible.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A screen shown on a condition: screens are reached by going to them."
+    },
+    {
+      "file": "fail/action-go-unknown-with.vbf.json",
+      "valid": false,
+      "problems": ["core.action.go"],
+      "note": "Going with values to a screen that does not exist: only the missing screen is told."
     }
   ]
 }

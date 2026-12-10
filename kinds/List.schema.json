@@ -17,6 +17,10 @@
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
       "description": "The fields each row shows, in order."
     },
-    "on_select": { "type": "object", "description": "The action when a row is chosen, checked as core:Action." }
+    "on_select": {
+      "type": "object",
+      "description": "The action when a row is chosen, checked as core:Action. Its expressions read the row's record as item."
+    },
+    "visible": { "type": "object", "description": "Shown only while this expression is true." }
   }
 }

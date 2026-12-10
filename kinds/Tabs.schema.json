@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tabs",
+  "description": "Parts in tabs, one shown at a time.",
+  "type": "object",
+  "required": ["id", "kind", "tabs"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Tabs" },
+    "tabs": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["title", "child"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 30, "pattern": "\\S" },
+          "child": { "type": "string", "description": "The id of the part the tab shows." }
+        }
+      }
+    },
+    "visible": { "type": "object", "description": "Shown only while this expression is true." }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TextField",
+  "description": "A field a person types in.",
+  "type": "object",
+  "required": ["id", "kind", "label", "bind"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:TextField" },
+    "label": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S" },
+    "bind": {
+      "type": "string",
+      "pattern": "^(/[a-z][a-z0-9_]{0,39}){1,8}$",
+      "description": "Where in the screen's state the value lives, as a JSON Pointer."
+    },
+    "enabled": { "type": "object", "description": "Editable only while this expression is true." },
+    "visible": { "type": "object", "description": "Shown only while this expression is true." },
+    "input": {
+      "enum": ["text", "long", "number"],
+      "default": "text",
+      "description": "One line of text, several lines, or a number."
+    },
+    "check": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "What the value must be, each with the sentence shown when it is not.",
+      "items": {
+        "type": "object",
+        "required": ["must", "says"],
+        "additionalProperties": false,
+        "properties": {
+          "must": { "type": "object", "description": "True when the value is right." },
+          "says": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S" }
+        }
+      }
+    }
+  }
+}

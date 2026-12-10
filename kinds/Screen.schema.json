@@ -16,7 +16,26 @@
       "minItems": 1,
       "maxItems": 50,
       "uniqueItems": true,
-      "items": { "type": "string" }
+      "items": { "type": "string" },
+      "description": "The ids of the parts it shows, in order."
+    },
+    "state": {
+      "type": "object",
+      "maxProperties": 40,
+      "description": "The values the screen keeps while it is open, by name. Fields bind to them and actions set them.",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": ["string", "number", "integer", "boolean", "array", "object"],
+            "description": "A JSON Schema type."
+          },
+          "start": { "description": "The value when the screen opens; without it, the value is empty." }
+        }
+      }
     }
   }
 }
