@@ -184,6 +184,12 @@
       "valid": false,
       "problems": ["app.shape"],
       "note": "A screen shown on a condition: screens are reached by going to them."
+    },
+    {
+      "file": "fail/action-go-unknown-with.vbf.json",
+      "valid": false,
+      "problems": ["core.action.go"],
+      "note": "Going with values to a screen that does not exist: only the missing screen is told."
     }
   ]
 }

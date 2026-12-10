@@ -76,7 +76,7 @@
     "strength": "craft",
     "target": "core:Action",
     "phase": "references",
-    "check": "!has(self.go) || !has(self.with) || screens.exists(s, s.id == self.go && has(s.state) && self.with.all(n, n in s.state))",
+    "check": "!has(self.go) || !has(self.with) || !screens.exists(s, s.id == self.go) || screens.exists(s, s.id == self.go && has(s.state) && self.with.all(n, n in s.state))",
     "says": "The action gives the next screen a value its state does not declare.",
     "origin": "VBF 0: a screen opens with values of its own state."
   },
