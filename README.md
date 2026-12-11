@@ -11,11 +11,12 @@ drawn with the A2UI basic catalog, each part with its style ([Rendering](https:/
 | `Text`, `Image`                                  | Words, fixed or computed, and pictures.                    |
 | `Button`, `List`                                 | An action, and an entity's records, a row or card each.    |
 | `TextField`, `Choice`, `DateField`, `CheckBox`   | Fields, each bound to a value of the screen's state.       |
-| `Icon`, `Divider`, `Video`, `Audio`              | An icon of the shared set, a line, and media to play.      |
+| `Icon`, `Divider`, `Video`, `Audio`              | An icon, a line, and media to play.                        |
 | `Slider`                                         | A field that picks a number between two ends.              |
 | `Row`, `Column`, `Card`, `Tabs`, `Modal`         | Containers that lay out other parts, or show them above.   |
 | `Design`                                         | How the whole app looks, in CSS. A file has at most one.   |
 | `Style`                                          | How one part looks, in CSS, as every part's `style`.       |
+| `Glyph`                                          | The picture of an icon: a name of the set, or a path.      |
 
 A screen's `state` names the values it keeps while it is open, each with a JSON Schema type and an optional `start`; a
 value without `start` starts empty: an empty text, `false`, `0`, an empty list or an empty object, by its type. Fields
@@ -24,7 +25,10 @@ have `visible`, and buttons and fields `enabled`, each an expression; a field's 
 with the sentence shown when it is not. A screen may leave its title out (`hide_title`) to show a heading of its own,
 and a text field may show `placeholder` words while empty and keep its label only for assistive technology
 (`label_hidden`), as a search box does. A button stands out as its `variant` says: `primary` for the main action of a
-screen, `secondary`, the default, or `plain` words.
+screen, `secondary`, the default, or `plain` words. Its words are fixed (`label`) or computed (`value`), such as the
+count of a cart; it may show an `icon` before them, or the icon alone (`label_hidden`), its words kept for assistive
+technology. An icon is a name of the shared set or, for one the set lacks, a `path` drawn in a box of 24 by 24 as SVG
+path data, which holds only commands and numbers.
 
 A list shows the records of an entity: a few of their fields (`show`), or a part drawn once for each record
 (`template`), such as a card with a picture, a name, a price and a button. That part and the parts inside it read the

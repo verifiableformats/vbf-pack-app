@@ -25,15 +25,19 @@
     "Video": "kinds/Video.schema.json",
     "Audio": "kinds/Audio.schema.json",
     "Design": "kinds/Design.schema.json",
-    "Style": "kinds/Style.schema.json"
+    "Style": "kinds/Style.schema.json",
+    "Glyph": "kinds/Glyph.schema.json"
   },
   "locate": [
     { "in": "app:Button", "at": "/on", "kind": "'core:Action'" },
+    { "in": "app:Button", "at": "/value", "kind": "'core:Expression'" },
+    { "in": "app:Button", "at": "/icon", "kind": "'app:Glyph'" },
     { "in": "app:List", "at": "/on_select", "kind": "'core:Action'" },
     { "in": "app:List", "at": "/filter", "kind": "'core:Expression'" },
     { "at": "/parts/*/visible", "kind": "'core:Expression'" },
     { "at": "/parts/*/enabled", "kind": "'core:Expression'" },
     { "in": "app:Text", "at": "/value", "kind": "'core:Expression'" },
+    { "in": "app:Icon", "at": "/name", "kind": "'app:Glyph'" },
     { "in": "app:Image", "at": "/src", "kind": "'core:Expression'" },
     { "at": "/parts/*/check/*/must", "kind": "'core:Expression'" },
     { "in": "app:Video", "at": "/src", "kind": "'core:Expression'" },

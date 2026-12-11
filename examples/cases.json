@@ -137,6 +137,11 @@
       "note": "Tabs, a list, a form with checks, a choice of fixed options and of records, a date, a checkbox, an image shown on a condition, a computed text, and a screen opened with values of its state, with a primary and a plain button."
     },
     {
+      "file": "pass/shop.vbf.json",
+      "valid": true,
+      "note": "A bar with a button whose words count the cart and an icon drawn as a path, a button that shows its icon alone, and prices written with money."
+    },
+    {
       "file": "fail/field-bind-unknown.vbf.json",
       "valid": false,
       "problems": ["app.field.bind"],
@@ -315,6 +320,42 @@
       "valid": false,
       "problems": ["app.shape"],
       "note": "A named style for a state the pack does not know: :focus, where :focus-visible is meant."
+    },
+    {
+      "file": "fail/button-label-and-value.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A button with fixed words and computed words at once."
+    },
+    {
+      "file": "fail/button-no-words.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A button with neither fixed nor computed words."
+    },
+    {
+      "file": "fail/button-hidden-label-no-icon.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A button that hides its words but has no icon to show."
+    },
+    {
+      "file": "fail/button-value-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A button whose computed words are not CEL."
+    },
+    {
+      "file": "fail/icon-path-markup.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "An icon path that holds markup instead of SVG path data."
+    },
+    {
+      "file": "fail/icon-name-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "An icon named outside the shared set."
     }
   ]
 }
