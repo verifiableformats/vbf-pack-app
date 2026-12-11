@@ -3,6 +3,11 @@
   "cases": [
     { "file": "pass/smallest.vbf.json", "valid": true, "note": "One screen with one text." },
     {
+      "file": "pass/styled.vbf.json",
+      "valid": true,
+      "note": "A design with variables for the dark mode, a font, a style per kind, named styles and an animation, and parts that use them."
+    },
+    {
       "file": "pass/parts.vbf.json",
       "valid": true,
       "note": "An icon, a divider, a slider, a video, a sound and a modal."
@@ -193,10 +198,52 @@
       "note": "Going with values to a screen that does not exist: only the missing screen is told."
     },
     {
+      "file": "fail/style-property-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A style with a property CSS does not have."
+    },
+    {
+      "file": "fail/style-url.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A style that loads an address, which only images and fonts may do."
+    },
+    {
+      "file": "fail/style-media-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A style for a media condition the pack does not know."
+    },
+    {
+      "file": "fail/style-name-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.style.name"],
+      "note": "A part uses a style the design does not declare."
+    },
+    {
+      "file": "fail/design-two.vbf.json",
+      "valid": false,
+      "problems": ["app.design.one"],
+      "note": "Two designs."
+    },
+    {
+      "file": "fail/design-font-http.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A font from an address that is not https."
+    },
+    {
       "file": "fail/modal-child-unknown.vbf.json",
       "valid": false,
       "problems": ["app.container.child"],
       "note": "A modal shows a part that does not exist."
+    },
+    {
+      "file": "fail/design-style-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A named style for a state the pack does not know: :focus, where :focus-visible is meant."
     }
   ]
 }

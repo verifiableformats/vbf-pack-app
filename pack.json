@@ -23,7 +23,9 @@
     "Slider": "kinds/Slider.schema.json",
     "Modal": "kinds/Modal.schema.json",
     "Video": "kinds/Video.schema.json",
-    "Audio": "kinds/Audio.schema.json"
+    "Audio": "kinds/Audio.schema.json",
+    "Design": "kinds/Design.schema.json",
+    "Style": "kinds/Style.schema.json"
   },
   "locate": [
     { "in": "app:Button", "at": "/on", "kind": "'core:Action'" },
@@ -35,7 +37,13 @@
     { "at": "/parts/*/check/*/must", "kind": "'core:Expression'" },
     { "in": "app:Video", "at": "/src", "kind": "'core:Expression'" },
     { "in": "app:Video", "at": "/poster", "kind": "'core:Expression'" },
-    { "in": "app:Audio", "at": "/src", "kind": "'core:Expression'" }
+    { "in": "app:Audio", "at": "/src", "kind": "'core:Expression'" },
+    { "at": "/parts/*/style", "kind": "'app:Style'" },
+    { "in": "app:Design", "at": "/app", "kind": "'app:Style'" },
+    { "in": "app:Design", "at": "/variables", "kind": "'app:Style'" },
+    { "in": "app:Design", "at": "/kinds/*", "kind": "'app:Style'" },
+    { "in": "app:Design", "at": "/styles/*", "kind": "'app:Style'" },
+    { "in": "app:Design", "at": "/keyframes/*/*", "kind": "'app:Style'" }
   ],
   "values": [
     { "name": "screens", "is": "root.parts.filter(p, p.kind == 'app:Screen')" },

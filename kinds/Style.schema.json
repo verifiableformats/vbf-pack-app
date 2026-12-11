@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Style",
+  "description": "How a part looks, in CSS: the name of a style the design declares, CSS declarations, or a list of both, applied in order. Declarations use the CSS property names in camelCase and CSS values; they may set custom properties (--name), and hold declarations for a state (:hover, :active, :focus-visible, :disabled, :checked) or a media condition (@media).",
+  "type": [
+    "string",
+    "object",
+    "array"
+  ],
+  "if": {
+    "type": "string"
+  },
+  "then": {
+    "$ref": "#/$defs/name"
+  },
+  "else": {
+    "if": {
+      "type": "array"
+    },
+    "then": {
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "else": {
+      "$ref": "#/$defs/block"
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9-]{0,39}$",
+      "description": "A style the design declares."
+    },
+    "item": {
+      "type": [
+        "string",
+        "object"
+      ],
+      "if": {
+        "type": "string"
+      },
+      "then": {
+        "$ref": "#/$defs/name"
+      },
+      "else": {
+        "$ref": "#/$defs/block"
+      }
+    },
+    "property": {
+      "enum": [
+        "display",
+        "position",
+        "top",
+        "right",
+        "bottom",
+        "left",
+        "inset",
+        "zIndex",
+        "overflow",
+        "overflowX",
+        "overflowY",
+        "visibility",
+        "boxSizing",
+        "isolation",
+        "flex",
+        "flexDirection",
+        "flexWrap",
+        "flexFlow",
+        "flexGrow",
+        "flexShrink",
+        "flexBasis",
+        "justifyContent",
+        "justifyItems",
+        "justifySelf",
+        "alignItems",
+        "alignSelf",
+        "alignContent",
+        "placeItems",
+        "placeContent",
+        "placeSelf",
+        "order",
+        "gap",
+        "rowGap",
+        "columnGap",
+        "gridTemplate",
+        "gridTemplateColumns",
+        "gridTemplateRows",
+        "gridTemplateAreas",
+        "gridAutoFlow",
+        "gridAutoColumns",
+        "gridAutoRows",
+        "gridArea",
+        "gridColumn",
+        "gridRow",
+        "gridColumnStart",
+        "gridColumnEnd",
+        "gridRowStart",
+        "gridRowEnd",
+        "width",
+        "height",
+        "minWidth",
+        "minHeight",
+        "maxWidth",
+        "maxHeight",
+        "aspectRatio",
+        "margin",
+        "marginTop",
+        "marginRight",
+        "marginBottom",
+        "marginLeft",
+        "marginInline",
+        "marginBlock",
+        "padding",
+        "paddingTop",
+        "paddingRight",
+        "paddingBottom",
+        "paddingLeft",
+        "paddingInline",
+        "paddingBlock",
+        "border",
+        "borderTop",
+        "borderRight",
+        "borderBottom",
+        "borderLeft",
+        "borderWidth",
+        "borderStyle",
+        "borderColor",
+        "borderTopColor",
+        "borderRightColor",
+        "borderBottomColor",
+        "borderLeftColor",
+        "borderTopWidth",
+        "borderRightWidth",
+        "borderBottomWidth",
+        "borderLeftWidth",
+        "borderRadius",
+        "borderTopLeftRadius",
+        "borderTopRightRadius",
+        "borderBottomLeftRadius",
+        "borderBottomRightRadius",
+        "outline",
+        "outlineColor",
+        "outlineWidth",
+        "outlineStyle",
+        "outlineOffset",
+        "background",
+        "backgroundColor",
+        "backgroundImage",
+        "backgroundSize",
+        "backgroundPosition",
+        "backgroundRepeat",
+        "backgroundClip",
+        "backgroundBlendMode",
+        "color",
+        "opacity",
+        "boxShadow",
+        "filter",
+        "backdropFilter",
+        "mixBlendMode",
+        "clipPath",
+        "objectFit",
+        "objectPosition",
+        "accentColor",
+        "caretColor",
+        "fontFamily",
+        "fontSize",
+        "fontWeight",
+        "fontStyle",
+        "fontVariant",
+        "fontVariantNumeric",
+        "fontFeatureSettings",
+        "lineHeight",
+        "letterSpacing",
+        "wordSpacing",
+        "textAlign",
+        "textTransform",
+        "textDecoration",
+        "textDecorationLine",
+        "textDecorationColor",
+        "textDecorationStyle",
+        "textDecorationThickness",
+        "textUnderlineOffset",
+        "textShadow",
+        "textOverflow",
+        "textWrap",
+        "whiteSpace",
+        "wordBreak",
+        "overflowWrap",
+        "hyphens",
+        "verticalAlign",
+        "transform",
+        "transformOrigin",
+        "translate",
+        "rotate",
+        "scale",
+        "perspective",
+        "transition",
+        "transitionProperty",
+        "transitionDuration",
+        "transitionTimingFunction",
+        "transitionDelay",
+        "animation",
+        "animationName",
+        "animationDuration",
+        "animationTimingFunction",
+        "animationDelay",
+        "animationIterationCount",
+        "animationDirection",
+        "animationFillMode",
+        "animationPlayState",
+        "cursor",
+        "pointerEvents",
+        "userSelect",
+        "touchAction",
+        "scrollBehavior",
+        "scrollSnapType",
+        "scrollSnapAlign",
+        "overscrollBehavior"
+      ],
+      "description": "A CSS property, in camelCase."
+    },
+    "value": {
+      "type": [
+        "number",
+        "string"
+      ],
+      "if": {
+        "type": "string"
+      },
+      "then": {
+        "minLength": 1,
+        "maxLength": 400,
+        "pattern": "^[^{};<>\\\\]*$",
+        "not": {
+          "pattern": "([Uu][Rr][Ll]|[Ii][Mm][Aa][Gg][Ee]-[Ss][Ee][Tt]|[Ee][Xx][Pp][Rr][Ee][Ss][Ss][Ii][Oo][Nn])\\s*\\(|@[Ii][Mm][Pp][Oo][Rr][Tt]"
+        }
+      },
+      "description": "A CSS value: text as CSS writes it, or a number, which is pixels where the property takes a length."
+    },
+    "declarations": {
+      "type": "object",
+      "maxProperties": 80,
+      "propertyNames": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/property"
+          },
+          {
+            "pattern": "^--[a-z][a-z0-9-]{0,39}$"
+          }
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/value"
+      }
+    },
+    "stated": {
+      "type": "object",
+      "maxProperties": 80,
+      "propertyNames": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/property"
+          },
+          {
+            "pattern": "^--[a-z][a-z0-9-]{0,39}$"
+          },
+          {
+            "pattern": "^:(hover|active|focus-visible|disabled|checked)$"
+          }
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/value"
+      },
+      "patternProperties": {
+        "^:(hover|active|focus-visible|disabled|checked)$": {
+          "$ref": "#/$defs/declarations"
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "maxProperties": 80,
+      "propertyNames": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/property"
+          },
+          {
+            "pattern": "^--[a-z][a-z0-9-]{0,39}$"
+          },
+          {
+            "pattern": "^:(hover|active|focus-visible|disabled|checked)$"
+          },
+          {
+            "pattern": "^@media (\\((min-width|max-width|min-height|max-height): [0-9]{1,4}px\\)|\\(prefers-color-scheme: (dark|light)\\)|\\(prefers-reduced-motion: reduce\\)|\\(orientation: (portrait|landscape)\\)|\\(hover: (hover|none)\\))( and (\\((min-width|max-width|min-height|max-height): [0-9]{1,4}px\\)|\\(prefers-color-scheme: (dark|light)\\)|\\(prefers-reduced-motion: reduce\\)|\\(orientation: (portrait|landscape)\\)|\\(hover: (hover|none)\\))){0,3}$"
+          }
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/value"
+      },
+      "patternProperties": {
+        "^:(hover|active|focus-visible|disabled|checked)$": {
+          "$ref": "#/$defs/declarations"
+        },
+        "^@media (\\((min-width|max-width|min-height|max-height): [0-9]{1,4}px\\)|\\(prefers-color-scheme: (dark|light)\\)|\\(prefers-reduced-motion: reduce\\)|\\(orientation: (portrait|landscape)\\)|\\(hover: (hover|none)\\))( and (\\((min-width|max-width|min-height|max-height): [0-9]{1,4}px\\)|\\(prefers-color-scheme: (dark|light)\\)|\\(prefers-reduced-motion: reduce\\)|\\(orientation: (portrait|landscape)\\)|\\(hover: (hover|none)\\))){0,3}$": {
+          "$ref": "#/$defs/stated"
+        }
+      }
+    }
+  }
+}

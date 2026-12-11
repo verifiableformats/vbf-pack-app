@@ -11,6 +11,7 @@
     "label": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" },
     "on": { "type": "object", "description": "The action, checked as core:Action." },
     "enabled": { "type": "object", "description": "Pressable only while this expression is true." },
-    "visible": { "type": "object", "description": "Shown only while this expression is true." }
+    "visible": { "type": "object", "description": "Shown only while this expression is true." },
+    "style": { "description": "How it looks, checked as app:Style." }
   }
 }

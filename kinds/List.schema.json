@@ -21,6 +21,7 @@
       "type": "object",
       "description": "The action when a row is chosen, checked as core:Action. Its expressions read the row's record as item."
     },
-    "visible": { "type": "object", "description": "Shown only while this expression is true." }
+    "visible": { "type": "object", "description": "Shown only while this expression is true." },
+    "style": { "description": "How it looks, checked as app:Style." }
   }
 }

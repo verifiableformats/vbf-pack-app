@@ -36,6 +36,7 @@
           "start": { "description": "The value when the screen opens; without it, the value is empty." }
         }
       }
-    }
+    },
+    "style": { "description": "How it looks, checked as app:Style." }
   }
 }

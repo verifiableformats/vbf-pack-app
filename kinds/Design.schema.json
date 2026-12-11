@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design",
+  "description": "How the whole app looks, in CSS: its variables, the style of the app and of each kind of part, named styles, animations and fonts. A file has at most one.",
+  "type": "object",
+  "required": ["id", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Design" },
+    "variables": {
+      "type": "object",
+      "maxProperties": 120,
+      "description": "Custom properties (--name) every style may read with var(--name), and their values under a media condition, such as the dark mode.",
+      "propertyNames": { "pattern": "^(--[a-z][a-z0-9-]{0,39}|@media .+)$" }
+    },
+    "app": {
+      "type": "object",
+      "description": "The style of the app itself: its background, text and spacing."
+    },
+    "kinds": {
+      "type": "object",
+      "maxProperties": 60,
+      "description": "The style every part of a kind starts from, by kind.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]{0,39}(\\.[a-z][a-z0-9-]{0,39})?:[A-Z][A-Za-z0-9]{0,39}$"
+      },
+      "additionalProperties": { "type": "object" }
+    },
+    "styles": {
+      "type": "object",
+      "maxProperties": 200,
+      "description": "Named styles, which parts use by name.",
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9-]{0,39}$" },
+      "additionalProperties": { "type": "object" }
+    },
+    "keyframes": {
+      "type": "object",
+      "maxProperties": 40,
+      "description": "Named animations: the declarations at each point of the animation, from, to or a percentage.",
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9-]{0,39}$" },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": { "pattern": "^(from|to|[0-9]{1,2}%|100%)$" },
+        "additionalProperties": { "type": "object" }
+      }
+    },
+    "fonts": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "Fonts the app loads, each from an https address: a font file or a Google Fonts stylesheet. Every address is a call the app makes.",
+      "items": {
+        "type": "object",
+        "required": ["family", "src"],
+        "additionalProperties": false,
+        "properties": {
+          "family": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9 -]{1,60}$",
+            "description": "The name styles give in fontFamily."
+          },
+          "src": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 400,
+            "pattern": "^https://([^/]+/[^\\s]*\\.(woff2|woff|ttf|otf)|fonts\\.googleapis\\.com/css2\\?[^\\s]*)$"
+          },
+          "weight": {
+            "type": "string",
+            "pattern": "^[0-9]{3}( [0-9]{3})?$",
+            "description": "The weight or range of weights the file holds, such as 400 or 100 900."
+          },
+          "style": { "enum": ["normal", "italic"] }
+        }
+      }
+    }
+  }
+}
