@@ -10,12 +10,12 @@
     {
       "file": "pass/parts.vbf.json",
       "valid": true,
-      "note": "An icon, a divider, a slider, a video, a sound and a modal."
+      "note": "An icon, a divider, a slider, a video, a sound and a modal, on a screen that leaves its title out."
     },
     {
       "file": "pass/cards.vbf.json",
       "valid": true,
-      "note": "A list that draws each record as a card, filtered by a search, sorted, cut to a number and with words for when nothing is left; the chosen card has an outline."
+      "note": "A list that draws each record as a card, filtered by a search box with words inside it and no visible label, sorted, cut to a number and with words for when nothing is left; the chosen card has an outline."
     },
     {
       "file": "fail/screen-no-title.vbf.json",

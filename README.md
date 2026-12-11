@@ -21,7 +21,9 @@ A screen's `state` names the values it keeps while it is open, each with a JSON 
 value without `start` starts empty: an empty text, `false`, `0`, an empty list or an empty object, by its type. Fields
 bind to them with a JSON Pointer, actions `set` them, and expressions read them as `state`. Every part but a screen may
 have `visible`, and buttons and fields `enabled`, each an expression; a field's `check` lists what its value must be,
-with the sentence shown when it is not.
+with the sentence shown when it is not. A screen may leave its title out (`hide_title`) to show a heading of its own,
+and a text field may show `placeholder` words while empty and keep its label only for assistive technology
+(`label_hidden`), as a search box does.
 
 A list shows the records of an entity: a few of their fields (`show`), or a part drawn once for each record
 (`template`), such as a card with a picture, a name, a price and a button. That part and the parts inside it read the
