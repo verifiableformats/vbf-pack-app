@@ -15,7 +15,7 @@
     {
       "file": "pass/cards.vbf.json",
       "valid": true,
-      "note": "A list that draws each record as a card, filtered by a search, sorted, cut to a number and with words for when nothing is left."
+      "note": "A list that draws each record as a card, filtered by a search, sorted, cut to a number and with words for when nothing is left; the chosen card has an outline."
     },
     {
       "file": "fail/screen-no-title.vbf.json",
@@ -267,6 +267,30 @@
       "valid": false,
       "problems": ["app.style.name"],
       "note": "A part uses a style the design does not declare."
+    },
+    {
+      "file": "fail/style-when-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A style whose condition does not parse."
+    },
+    {
+      "file": "fail/style-when-name-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.style.name"],
+      "note": "A style with a condition names a style the design does not declare."
+    },
+    {
+      "file": "fail/style-when-no-style.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A condition with no style."
+    },
+    {
+      "file": "fail/style-when-design.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A style of the design with a condition: only a part's own style has one."
     },
     {
       "file": "fail/design-two.vbf.json",

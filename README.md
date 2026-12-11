@@ -30,13 +30,14 @@ orders the records by a field (`sort`), shows at most `limit` of them, and shows
 
 Every part may have a `style`, in CSS: the CSS property names in camelCase, as React and React Native write them, with
 CSS values, and a number meaning pixels where the property takes a length. A style also sets custom properties
-(`--name`) and holds declarations for a state (`:hover`, `:active`, `:focus-visible`, `:disabled`, `:checked`) and for
-a media condition (`@media`, on the width or height of the screen, the dark mode, reduced motion, the orientation and
-hover). It may instead name a style of the design, or list names and declarations, applied in order. The design holds
-the app's `variables`, read with `var(--name)`; the style of the `app` itself; the style each part of a kind starts from
-(`kinds`); named `styles`; `keyframes` for animations; and the `fonts` it loads, each from an https address. Selectors
-are left out: each part says what it uses. A value never loads an address (`url()` and `@import`), so the only calls a
-design makes are its fonts.
+(`--name`) and holds declarations for a state (`:hover`, `:active`, `:focus-visible`, `:disabled`, `:checked`) and for a
+media condition (`@media`, on the width or height of the screen, the dark mode, reduced motion, the orientation and
+hover). It may instead name a style of the design, or list names and declarations, applied in order; an entry of the
+list may hold only `when` an expression is true, such as an outline on the chosen card, reading the state and the row's
+`item`. The design holds the app's `variables`, read with `var(--name)`; the style of the `app` itself; the style each
+part of a kind starts from (`kinds`); named `styles`; `keyframes` for animations; and the `fonts` it loads, each from an
+https address. Selectors are left out: each part says what it uses. A value never loads an address (`url()` and
+`@import`), so the only calls a design makes are its fonts.
 
 ```json
 {

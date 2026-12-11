@@ -148,7 +148,7 @@
     "strength": "craft",
     "target": "app:Style",
     "phase": "references",
-    "check": "(type(self) == string ? [self] : (type(self) == list ? self.filter(s, type(s) == string) : [])).all(n, root.parts.exists(p, p.kind == 'app:Design' && has(p.styles) && n in p.styles))",
+    "check": "(type(self) == string ? [self] : (type(self) == list ? self.filter(s, type(s) == string) + self.filter(s, type(s) == map && has(s.when) && type(s.style) == string).map(s, s.style) : [])).all(n, root.parts.exists(p, p.kind == 'app:Design' && has(p.styles) && n in p.styles))",
     "says": "The part uses a style the design does not declare.",
     "origin": "VBF 0: a part names only styles of the file's design."
   }

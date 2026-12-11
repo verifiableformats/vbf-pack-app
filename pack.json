@@ -40,6 +40,7 @@
     { "in": "app:Video", "at": "/poster", "kind": "'core:Expression'" },
     { "in": "app:Audio", "at": "/src", "kind": "'core:Expression'" },
     { "at": "/parts/*/style", "kind": "'app:Style'" },
+    { "at": "/parts/*/style/*/when", "kind": "'core:Expression'" },
     { "in": "app:Design", "at": "/app", "kind": "'app:Style'" },
     { "in": "app:Design", "at": "/variables", "kind": "'app:Style'" },
     { "in": "app:Design", "at": "/kinds/*", "kind": "'app:Style'" },
