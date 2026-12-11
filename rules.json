@@ -49,7 +49,7 @@
     "strength": "craft",
     "target": "/parts/*",
     "phase": "references",
-    "check": "self.kind == 'app:Screen' || self.kind == 'app:Design' || size(root.parts.filter(p, (has(p.children) && self.id in p.children) || (has(p.tabs) && p.tabs.exists(t, t.child == self.id)))) == 1",
+    "check": "self.kind == 'app:Screen' || self.kind == 'app:Design' || size(root.parts.filter(p, (has(p.children) && self.id in p.children) || (has(p.tabs) && p.tabs.exists(t, t.child == self.id)) || (has(p.template) && p.template == self.id))) == 1",
     "says": "The part is not shown by exactly one screen or container.",
     "origin": "VBF 0: every part but a screen and the design sits in one place, so a renderer draws it once."
   },
@@ -115,6 +115,15 @@
     "check": "has(root.data) && self.source in root.data",
     "says": "The list shows an entity the file does not declare.",
     "origin": "VBF 0: a list shows the records of one of the file's entities."
+  },
+  {
+    "id": "app.list.template",
+    "strength": "craft",
+    "target": "app:List",
+    "phase": "references",
+    "check": "!has(self.template) || (self.template in part_ids && !screens.exists(s, s.id == self.template))",
+    "says": "The list draws its records with a part that does not exist, or a screen.",
+    "origin": "VBF 0: a list draws each record with one of the file's parts, and screens are reached by going to them."
   },
   {
     "id": "app.choice.source",

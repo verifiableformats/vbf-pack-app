@@ -9,7 +9,7 @@ drawn with the A2UI basic catalog, each part with its style ([Rendering](https:/
 | ------------------------------------------------ | ---------------------------------------------------------- |
 | `Screen`                                         | A screen, its parts in order and its `state`.              |
 | `Text`, `Image`                                  | Words, fixed or computed, and pictures.                    |
-| `Button`, `List`                                 | An action, and the records of an entity, one row each.     |
+| `Button`, `List`                                 | An action, and an entity's records, a row or card each.    |
 | `TextField`, `Choice`, `DateField`, `CheckBox`   | Fields, each bound to a value of the screen's state.       |
 | `Icon`, `Divider`, `Video`, `Audio`              | An icon of the shared set, a line, and media to play.      |
 | `Slider`                                         | A field that picks a number between two ends.              |
@@ -19,9 +19,14 @@ drawn with the A2UI basic catalog, each part with its style ([Rendering](https:/
 
 A screen's `state` names the values it keeps while it is open, each with a JSON Schema type and an optional `start`; a
 value without `start` starts empty: an empty text, `false`, `0`, an empty list or an empty object, by its type. Fields
-bind to them with a JSON Pointer, actions `set` them, and expressions read them as `state`. A list's action reads
-the chosen record as `item`. Every part but a screen may have `visible`, and buttons and fields `enabled`, each an
-expression; a field's `check` lists what its value must be, with the sentence shown when it is not.
+bind to them with a JSON Pointer, actions `set` them, and expressions read them as `state`. Every part but a screen may
+have `visible`, and buttons and fields `enabled`, each an expression; a field's `check` lists what its value must be,
+with the sentence shown when it is not.
+
+A list shows the records of an entity: a few of their fields (`show`), or a part drawn once for each record
+(`template`), such as a card with a picture, a name, a price and a button. That part and the parts inside it read the
+record as `item`, and so do the list's `filter`, which keeps the records for which it is true, and its action. The list
+orders the records by a field (`sort`), shows at most `limit` of them, and shows its `empty` words while none is left.
 
 Every part may have a `style`, in CSS: the CSS property names in camelCase, as React and React Native write them, with
 CSS values, and a number meaning pixels where the property takes a length. A style also sets custom properties
@@ -45,7 +50,7 @@ design makes are its fonts.
 
 Its rules keep an app whole: exactly one screen opens first and asks for no login, every other part but the design sits
 in exactly one screen or container and reaches a screen, screens are reached by going to them and never nested, fields
-and actions use only the names their screen's state declares, lists and choices show entities the file declares, a file
+and actions use only the names their screen's state declares, lists and choices show entities the file declares, a list draws its records with one of the file's parts, a file
 has one design at most, and parts use only the styles it declares.
 
 Specification: [the app pack](https://verifiableformats.org/vbf/specification/v0/parts#the-app-pack).
@@ -85,6 +90,7 @@ fail with it.
 | `app.action.set` | The action sets a name the state of its screen does not declare. |
 | `app.action.with` | The action gives the next screen a value its state does not declare. |
 | `app.list.source` | The list shows an entity the file does not declare. |
+| `app.list.template` | The list draws its records with a part that does not exist, or a screen. |
 | `app.choice.source` | The choice offers records of an entity the file does not declare. |
 | `app.design.one` | The file has more than one design. |
 | `app.style.name` | The part uses a style the design does not declare. |

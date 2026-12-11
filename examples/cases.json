@@ -13,6 +13,11 @@
       "note": "An icon, a divider, a slider, a video, a sound and a modal."
     },
     {
+      "file": "pass/cards.vbf.json",
+      "valid": true,
+      "note": "A list that draws each record as a card, filtered by a search, sorted, cut to a number and with words for when nothing is left."
+    },
+    {
       "file": "fail/screen-no-title.vbf.json",
       "valid": false,
       "problems": ["app.shape"],
@@ -83,6 +88,48 @@
       "valid": false,
       "problems": ["app.list.source"],
       "note": "A list of an entity the file does not declare."
+    },
+    {
+      "file": "fail/list-template-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.list.template"],
+      "note": "A list that draws its records with a part that does not exist."
+    },
+    {
+      "file": "fail/list-template-screen.vbf.json",
+      "valid": false,
+      "problems": ["app.list.template"],
+      "note": "A list that draws its records with a screen."
+    },
+    {
+      "file": "fail/list-template-two-holders.vbf.json",
+      "valid": false,
+      "problems": ["app.part.parent"],
+      "note": "A card drawn for every record of a list and also shown by the screen."
+    },
+    {
+      "file": "fail/list-show-and-template.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A list with both fields to show and a part to draw."
+    },
+    {
+      "file": "fail/list-no-rows.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A list with neither fields to show nor a part to draw."
+    },
+    {
+      "file": "fail/list-sort-order.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A list sorted in an order that does not exist."
+    },
+    {
+      "file": "fail/list-filter-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A list filtered by an expression that does not parse."
     },
     {
       "file": "pass/form.vbf.json",

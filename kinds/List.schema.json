@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "List",
-  "description": "The records of an entity, one row each.",
+  "description": "The records of an entity, one row each: a few of their fields, or a part drawn once for each record.",
   "type": "object",
-  "required": ["id", "kind", "source", "show"],
+  "required": ["id", "kind", "source"],
   "additionalProperties": false,
   "properties": {
     "id": true,
@@ -17,11 +17,49 @@
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
       "description": "The fields each row shows, in order."
     },
+    "template": {
+      "type": "string",
+      "description": "The part drawn once for each record, instead of show. It and the parts inside it read the record as item."
+    },
+    "filter": {
+      "type": "object",
+      "description": "Only the records for which this expression is true, checked as core:Expression. It reads the record as item."
+    },
+    "sort": {
+      "type": "object",
+      "required": ["by"],
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "description": "The field the records are ordered by."
+        },
+        "order": {
+          "enum": ["ascending", "descending"],
+          "description": "From the smallest value, or from the largest. Ascending when left out."
+        }
+      },
+      "description": "The order of the records."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "description": "At most this many records, after filter and sort."
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "The words shown while no record is shown."
+    },
     "on_select": {
       "type": "object",
       "description": "The action when a row is chosen, checked as core:Action. Its expressions read the row's record as item."
     },
     "visible": { "type": "object", "description": "Shown only while this expression is true." },
     "style": { "description": "How it looks, checked as app:Style." }
-  }
+  },
+  "oneOf": [{ "required": ["show"] }, { "required": ["template"] }]
 }
