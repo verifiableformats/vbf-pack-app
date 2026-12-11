@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Divider",
+  "description": "A line between parts.",
+  "type": "object",
+  "required": ["id", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Divider" },
+    "axis": { "enum": ["horizontal", "vertical"], "default": "horizontal" },
+    "visible": { "type": "object", "description": "Shown only while this expression is true." }
+  }
+}

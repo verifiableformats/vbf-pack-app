@@ -17,7 +17,13 @@
     "Column": "kinds/Column.schema.json",
     "Card": "kinds/Card.schema.json",
     "Tabs": "kinds/Tabs.schema.json",
-    "Image": "kinds/Image.schema.json"
+    "Image": "kinds/Image.schema.json",
+    "Icon": "kinds/Icon.schema.json",
+    "Divider": "kinds/Divider.schema.json",
+    "Slider": "kinds/Slider.schema.json",
+    "Modal": "kinds/Modal.schema.json",
+    "Video": "kinds/Video.schema.json",
+    "Audio": "kinds/Audio.schema.json"
   },
   "locate": [
     { "in": "app:Button", "at": "/on", "kind": "'core:Action'" },
@@ -26,11 +32,14 @@
     { "at": "/parts/*/enabled", "kind": "'core:Expression'" },
     { "in": "app:Text", "at": "/value", "kind": "'core:Expression'" },
     { "in": "app:Image", "at": "/src", "kind": "'core:Expression'" },
-    { "at": "/parts/*/check/*/must", "kind": "'core:Expression'" }
+    { "at": "/parts/*/check/*/must", "kind": "'core:Expression'" },
+    { "in": "app:Video", "at": "/src", "kind": "'core:Expression'" },
+    { "in": "app:Video", "at": "/poster", "kind": "'core:Expression'" },
+    { "in": "app:Audio", "at": "/src", "kind": "'core:Expression'" }
   ],
   "values": [
     { "name": "screens", "is": "root.parts.filter(p, p.kind == 'app:Screen')" },
-    { "name": "containers", "is": "['app:Row', 'app:Column', 'app:Card', 'app:Tabs']" }
+    { "name": "containers", "is": "['app:Row', 'app:Column', 'app:Card', 'app:Tabs', 'app:Modal']" }
   ],
   "phases": ["references"],
   "graphs": [

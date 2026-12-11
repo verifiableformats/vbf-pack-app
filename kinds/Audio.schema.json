@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audio",
+  "description": "A sound a person plays.",
+  "type": "object",
+  "required": ["id", "kind", "src", "description"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Audio" },
+    "src": { "type": "object", "description": "The address of the sound." },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "\\S",
+      "description": "What it is, such as a title."
+    },
+    "visible": { "type": "object", "description": "Shown only while this expression is true." }
+  }
+}

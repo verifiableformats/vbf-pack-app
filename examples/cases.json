@@ -1,10 +1,11 @@
 {
   "description": "Examples of the app pack. Each file in pass/ has no problem; each file in fail/ has exactly the problems listed.",
   "cases": [
+    { "file": "pass/smallest.vbf.json", "valid": true, "note": "One screen with one text." },
     {
-      "file": "pass/smallest.vbf.json",
+      "file": "pass/parts.vbf.json",
       "valid": true,
-      "note": "One screen with one text."
+      "note": "An icon, a divider, a slider, a video, a sound and a modal."
     },
     {
       "file": "fail/screen-no-title.vbf.json",
@@ -190,6 +191,12 @@
       "valid": false,
       "problems": ["core.action.go"],
       "note": "Going with values to a screen that does not exist: only the missing screen is told."
+    },
+    {
+      "file": "fail/modal-child-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.container.child"],
+      "note": "A modal shows a part that does not exist."
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Slider",
+  "description": "A handle a person slides to pick a number.",
+  "type": "object",
+  "required": ["id", "kind", "label", "bind", "max"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Slider" },
+    "label": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S" },
+    "bind": {
+      "type": "string",
+      "pattern": "^(/[a-z][a-z0-9_]{0,39}){1,8}$",
+      "description": "Where in the screen's state the number lives, as a JSON Pointer."
+    },
+    "min": { "type": "number", "default": 0 },
+    "max": { "type": "number" },
+    "steps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "How many steps it snaps to between min and max."
+    },
+    "enabled": { "type": "object", "description": "Movable only while this expression is true." },
+    "visible": { "type": "object", "description": "Shown only while this expression is true." }
+  }
+}

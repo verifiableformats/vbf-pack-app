@@ -11,7 +11,9 @@ drawn with the A2UI basic catalog ([Rendering](https://verifiableformats.org/vbf
 | `Text`, `Image`                                  | Words, fixed or computed, and pictures.                    |
 | `Button`, `List`                                 | An action, and the records of an entity, one row each.     |
 | `TextField`, `Choice`, `DateField`, `CheckBox`   | Fields, each bound to a value of the screen's state.       |
-| `Row`, `Column`, `Card`, `Tabs`                  | Containers that lay out other parts.                       |
+| `Icon`, `Divider`, `Video`, `Audio`              | An icon of the shared set, a line, and media to play.      |
+| `Slider`                                         | A field that picks a number between two ends.              |
+| `Row`, `Column`, `Card`, `Tabs`, `Modal`         | Containers that lay out other parts, or show them above.   |
 
 A screen's `state` names the values it keeps while it is open, each with a JSON Schema type and an optional `start`; a
 value without `start` starts empty: an empty text, `false`, `0`, an empty list or an empty object, by its type. Fields
