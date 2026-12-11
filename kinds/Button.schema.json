@@ -9,6 +9,10 @@
     "id": true,
     "kind": { "const": "app:Button" },
     "label": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" },
+    "variant": {
+      "enum": ["primary", "secondary", "plain"],
+      "description": "How much it stands out: primary for the main action of a screen, filled with the accent; secondary, the default, outlined; plain, words alone, like a link."
+    },
     "on": { "type": "object", "description": "The action, checked as core:Action." },
     "enabled": { "type": "object", "description": "Pressable only while this expression is true." },
     "visible": { "type": "object", "description": "Shown only while this expression is true." },

@@ -134,7 +134,7 @@
     {
       "file": "pass/form.vbf.json",
       "valid": true,
-      "note": "Tabs, a list, a form with checks, a choice of fixed options and of records, a date, a checkbox, an image shown on a condition, a computed text, and a screen opened with values of its state."
+      "note": "Tabs, a list, a form with checks, a choice of fixed options and of records, a date, a checkbox, an image shown on a condition, a computed text, and a screen opened with values of its state, with a primary and a plain button."
     },
     {
       "file": "fail/field-bind-unknown.vbf.json",
