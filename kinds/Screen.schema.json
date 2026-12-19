@@ -13,6 +13,25 @@
       "type": "boolean",
       "description": "True to leave the title out of the screen, for a screen that shows its own heading. The title still names the screen to assistive technology and in the app's history."
     },
+    "path": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^/([a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)*)?$",
+      "description": "The screen's own address, such as / or /about/the-team: lower-case words joined by - and /, with no / at the end."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "\\S",
+      "description": "What the screen is about, in one or two sentences, for search results and link previews."
+    },
+    "image": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^(https://[^\\s\"'<>()]+|[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*)$",
+      "description": "The picture of the screen in link previews: a file beside the VBF file, by its path, or an https address."
+    },
     "start": { "type": "boolean", "description": "The screen that opens first." },
     "role": { "type": "string", "description": "Only this role opens the screen." },
     "children": {

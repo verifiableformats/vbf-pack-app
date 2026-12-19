@@ -22,13 +22,16 @@ A screen's `state` names the values it keeps while it is open, each with a JSON 
 value without `start` starts empty: an empty text, `false`, `0`, an empty list or an empty object, by its type. Fields
 bind to them with a JSON Pointer, actions `set` them, and expressions read them as `state`. Every part but a screen may
 have `visible`, and buttons and fields `enabled`, each an expression; a field's `check` lists what its value must be,
-with the sentence shown when it is not. A screen may leave its title out (`hide_title`) to show a heading of its own,
-and a text field may show `placeholder` words while empty and keep its label only for assistive technology
-(`label_hidden`), as a search box does. A button stands out as its `variant` says: `primary` for the main action of a
-screen, `secondary`, the default, or `plain` words. Its words are fixed (`label`) or computed (`value`), such as the
-count of a cart; it may show an `icon` before them, or the icon alone (`label_hidden`), its words kept for assistive
-technology. An icon is a name of the shared set or, for one the set lacks, a `path` drawn in a box of 24 by 24 as SVG
-path data, which holds only commands and numbers.
+with the sentence shown when it is not. A screen may have an address of its own (`path`), with words (`description`) and
+a picture (`image`) for search results and link previews, and the design may hold the `icon` of the app, the `language`
+its words are written in and the `currency` of its prices: a site is published in that language, while an app speaks the
+language of the person using it. A screen may leave its title out (`hide_title`) to show a heading of its own, and a
+text field may show `placeholder` words while empty and keep its label only for assistive technology (`label_hidden`),
+as a search box does. A button stands out as its `variant` says: `primary` for the main action of a screen, `secondary`,
+the default, or `plain` words. Its words are fixed (`label`) or computed (`value`), such as the count of a cart; it may
+show an `icon` before them, or the icon alone (`label_hidden`), its words kept for assistive technology. An icon is a
+name of the shared set or, for one the set lacks, a `path` drawn in a box of 24 by 24 as SVG path data, which holds only
+commands and numbers.
 
 A list shows the records of an entity: a few of their fields (`show`), or a part drawn once for each record
 (`template`), such as a card with a picture, a name, a price and a button. That part and the parts inside it read the
@@ -44,7 +47,9 @@ list may hold only `when` an expression is true, such as an outline on the chose
 `item`. The design holds the app's `variables`, read with `var(--name)`; the style of the `app` itself; the style each
 part of a kind starts from (`kinds`); named `styles`; `keyframes` for animations; and the `fonts` it loads, each from an
 https address. Selectors are left out: each part says what it uses. A value never loads an address (`url()` and
-`@import`), so the only calls a design makes are its fonts.
+`@import`), so the only calls a design makes are its fonts. Animations and transitions play only for people who have not
+asked for less motion, an animation may follow the part scrolling into view (`animationTimeline: "view()"`), and a part
+may morph from one screen to the next (`viewTransitionName`).
 
 ```json
 {
@@ -88,6 +93,7 @@ fail with it.
 | `app.screen.start` | Exactly one screen must open first. |
 | `app.screen.start-public` | The screen that opens first asks for a login. |
 | `app.screen.role` | The screen is for a role the file does not have. |
+| `app.screen.path` | Another screen has the same address. |
 | `app.screen.child` | The screen shows a part that does not exist. |
 | `app.screen.child-screen` | The screen shows another screen inside it. |
 | `app.part.parent` | The part is not shown by exactly one screen or container. |
