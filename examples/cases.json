@@ -364,7 +364,7 @@
     {
       "file": "pass/addresses.vbf.json",
       "valid": true,
-      "note": "Screens at their own addresses, with words and a picture for link previews, an icon in the design, and words that rise as they scroll into view."
+      "note": "Screens at their own addresses, with words and a picture for link previews, an icon, a language and a currency in the design, and words that rise as they scroll into view."
     },
     {
       "file": "fail/screen-path-duplicate.vbf.json",
@@ -389,6 +389,18 @@
       "valid": false,
       "problems": ["app.shape"],
       "note": "An icon that is a script, not a picture."
+    },
+    {
+      "file": "fail/design-language-shape.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A language that is a name, not a BCP 47 tag."
+    },
+    {
+      "file": "fail/design-currency-shape.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A currency that is a word, not an ISO 4217 code."
     }
   ]
 }
