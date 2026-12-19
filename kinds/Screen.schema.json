@@ -9,6 +9,10 @@
     "id": true,
     "kind": { "const": "app:Screen" },
     "title": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S" },
+    "hide_title": {
+      "type": "boolean",
+      "description": "True to leave the title out of the screen, for a screen that shows its own heading. The title still names the screen to assistive technology and in the app's history."
+    },
     "start": { "type": "boolean", "description": "The screen that opens first." },
     "role": { "type": "string", "description": "Only this role opens the screen." },
     "children": {
@@ -36,6 +40,7 @@
           "start": { "description": "The value when the screen opens; without it, the value is empty." }
         }
       }
-    }
+    },
+    "style": { "description": "How it looks, checked as app:Style." }
   }
 }

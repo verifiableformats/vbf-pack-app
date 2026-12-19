@@ -10,7 +10,8 @@
     "kind": { "const": "app:Text" },
     "text": { "type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S" },
     "value": { "type": "object", "description": "Words worked out when the screen shows." },
-    "visible": { "type": "object", "description": "Shown only while this expression is true." }
+    "visible": { "type": "object", "description": "Shown only while this expression is true." },
+    "style": { "description": "How it looks, checked as app:Style." }
   },
   "oneOf": [{ "required": ["text"] }, { "required": ["value"] }]
 }

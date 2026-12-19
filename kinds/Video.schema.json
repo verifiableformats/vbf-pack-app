@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Video",
+  "description": "A video a person plays.",
+  "type": "object",
+  "required": ["id", "kind", "src"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Video" },
+    "src": { "type": "object", "description": "The address of the video." },
+    "poster": { "type": "object", "description": "The address of the picture shown before it plays." },
+    "visible": { "type": "object", "description": "Shown only while this expression is true." },
+    "style": { "description": "How it looks, checked as app:Style." }
+  }
+}

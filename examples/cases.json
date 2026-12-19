@@ -1,10 +1,21 @@
 {
   "description": "Examples of the app pack. Each file in pass/ has no problem; each file in fail/ has exactly the problems listed.",
   "cases": [
+    { "file": "pass/smallest.vbf.json", "valid": true, "note": "One screen with one text." },
     {
-      "file": "pass/smallest.vbf.json",
+      "file": "pass/styled.vbf.json",
       "valid": true,
-      "note": "One screen with one text."
+      "note": "A design with variables for the dark mode, a font, a style per kind, named styles and an animation, and parts that use them."
+    },
+    {
+      "file": "pass/parts.vbf.json",
+      "valid": true,
+      "note": "An icon, a divider, a slider, a video, a sound and a modal, on a screen that leaves its title out."
+    },
+    {
+      "file": "pass/cards.vbf.json",
+      "valid": true,
+      "note": "A list that draws each record as a card, filtered by a search box with words inside it and no visible label, sorted, cut to a number and with words for when nothing is left; the chosen card has an outline."
     },
     {
       "file": "fail/screen-no-title.vbf.json",
@@ -79,9 +90,56 @@
       "note": "A list of an entity the file does not declare."
     },
     {
+      "file": "fail/list-template-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.list.template"],
+      "note": "A list that draws its records with a part that does not exist."
+    },
+    {
+      "file": "fail/list-template-screen.vbf.json",
+      "valid": false,
+      "problems": ["app.list.template"],
+      "note": "A list that draws its records with a screen."
+    },
+    {
+      "file": "fail/list-template-two-holders.vbf.json",
+      "valid": false,
+      "problems": ["app.part.parent"],
+      "note": "A card drawn for every record of a list and also shown by the screen."
+    },
+    {
+      "file": "fail/list-show-and-template.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A list with both fields to show and a part to draw."
+    },
+    {
+      "file": "fail/list-no-rows.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A list with neither fields to show nor a part to draw."
+    },
+    {
+      "file": "fail/list-sort-order.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A list sorted in an order that does not exist."
+    },
+    {
+      "file": "fail/list-filter-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A list filtered by an expression that does not parse."
+    },
+    {
       "file": "pass/form.vbf.json",
       "valid": true,
-      "note": "Tabs, a list, a form with checks, a choice of fixed options and of records, a date, a checkbox, an image shown on a condition, a computed text, and a screen opened with values of its state."
+      "note": "Tabs, a list, a form with checks, a choice of fixed options and of records, a date, a checkbox, an image shown on a condition, a computed text, and a screen opened with values of its state, with a primary and a plain button."
+    },
+    {
+      "file": "pass/shop.vbf.json",
+      "valid": true,
+      "note": "A bar with a button whose words count the cart and an icon drawn as a path, a button that shows its icon alone, and prices written with money."
     },
     {
       "file": "fail/field-bind-unknown.vbf.json",
@@ -190,6 +248,114 @@
       "valid": false,
       "problems": ["core.action.go"],
       "note": "Going with values to a screen that does not exist: only the missing screen is told."
+    },
+    {
+      "file": "fail/style-property-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A style with a property CSS does not have."
+    },
+    {
+      "file": "fail/style-url.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A style that loads an address, which only images and fonts may do."
+    },
+    {
+      "file": "fail/style-media-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A style for a media condition the pack does not know."
+    },
+    {
+      "file": "fail/style-name-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.style.name"],
+      "note": "A part uses a style the design does not declare."
+    },
+    {
+      "file": "fail/style-when-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A style whose condition does not parse."
+    },
+    {
+      "file": "fail/style-when-name-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.style.name"],
+      "note": "A style with a condition names a style the design does not declare."
+    },
+    {
+      "file": "fail/style-when-no-style.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A condition with no style."
+    },
+    {
+      "file": "fail/style-when-design.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A style of the design with a condition: only a part's own style has one."
+    },
+    {
+      "file": "fail/design-two.vbf.json",
+      "valid": false,
+      "problems": ["app.design.one"],
+      "note": "Two designs."
+    },
+    {
+      "file": "fail/design-font-http.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A font from an address that is not https."
+    },
+    {
+      "file": "fail/modal-child-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.container.child"],
+      "note": "A modal shows a part that does not exist."
+    },
+    {
+      "file": "fail/design-style-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A named style for a state the pack does not know: :focus, where :focus-visible is meant."
+    },
+    {
+      "file": "fail/button-label-and-value.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A button with fixed words and computed words at once."
+    },
+    {
+      "file": "fail/button-no-words.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A button with neither fixed nor computed words."
+    },
+    {
+      "file": "fail/button-hidden-label-no-icon.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A button that hides its words but has no icon to show."
+    },
+    {
+      "file": "fail/button-value-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A button whose computed words are not CEL."
+    },
+    {
+      "file": "fail/icon-path-markup.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "An icon path that holds markup instead of SVG path data."
+    },
+    {
+      "file": "fail/icon-name-unknown.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "An icon named outside the shared set."
     }
   ]
 }

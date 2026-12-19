@@ -49,9 +49,9 @@
     "strength": "craft",
     "target": "/parts/*",
     "phase": "references",
-    "check": "self.kind == 'app:Screen' || size(root.parts.filter(p, (has(p.children) && self.id in p.children) || (has(p.tabs) && p.tabs.exists(t, t.child == self.id)))) == 1",
+    "check": "self.kind == 'app:Screen' || self.kind == 'app:Design' || size(root.parts.filter(p, (has(p.children) && self.id in p.children) || (has(p.tabs) && p.tabs.exists(t, t.child == self.id)) || (has(p.template) && p.template == self.id))) == 1",
     "says": "The part is not shown by exactly one screen or container.",
-    "origin": "VBF 0: every part but a screen sits in one place, so a renderer draws it once."
+    "origin": "VBF 0: every part but a screen and the design sits in one place, so a renderer draws it once."
   },
   {
     "id": "app.part.reach",
@@ -117,6 +117,15 @@
     "origin": "VBF 0: a list shows the records of one of the file's entities."
   },
   {
+    "id": "app.list.template",
+    "strength": "craft",
+    "target": "app:List",
+    "phase": "references",
+    "check": "!has(self.template) || (self.template in part_ids && !screens.exists(s, s.id == self.template))",
+    "says": "The list draws its records with a part that does not exist, or a screen.",
+    "origin": "VBF 0: a list draws each record with one of the file's parts, and screens are reached by going to them."
+  },
+  {
     "id": "app.choice.source",
     "strength": "craft",
     "target": "app:Choice",
@@ -124,5 +133,23 @@
     "check": "!has(self.source) || (has(root.data) && self.source in root.data)",
     "says": "The choice offers records of an entity the file does not declare.",
     "origin": "VBF 0: a choice among records names one of the file's entities."
+  },
+  {
+    "id": "app.design.one",
+    "strength": "craft",
+    "target": "",
+    "phase": "references",
+    "check": "size(root.parts.filter(p, p.kind == 'app:Design')) <= 1",
+    "says": "The file has more than one design.",
+    "origin": "VBF 0: one design says how the whole app looks."
+  },
+  {
+    "id": "app.style.name",
+    "strength": "craft",
+    "target": "app:Style",
+    "phase": "references",
+    "check": "(type(self) == string ? [self] : (type(self) == list ? self.filter(s, type(s) == string) + self.filter(s, type(s) == map && has(s.when) && type(s.style) == string).map(s, s.style) : [])).all(n, root.parts.exists(p, p.kind == 'app:Design' && has(p.styles) && n in p.styles))",
+    "says": "The part uses a style the design does not declare.",
+    "origin": "VBF 0: a part names only styles of the file's design."
   }
 ]

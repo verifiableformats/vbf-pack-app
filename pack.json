@@ -17,20 +17,43 @@
     "Column": "kinds/Column.schema.json",
     "Card": "kinds/Card.schema.json",
     "Tabs": "kinds/Tabs.schema.json",
-    "Image": "kinds/Image.schema.json"
+    "Image": "kinds/Image.schema.json",
+    "Icon": "kinds/Icon.schema.json",
+    "Divider": "kinds/Divider.schema.json",
+    "Slider": "kinds/Slider.schema.json",
+    "Modal": "kinds/Modal.schema.json",
+    "Video": "kinds/Video.schema.json",
+    "Audio": "kinds/Audio.schema.json",
+    "Design": "kinds/Design.schema.json",
+    "Style": "kinds/Style.schema.json",
+    "Glyph": "kinds/Glyph.schema.json"
   },
   "locate": [
     { "in": "app:Button", "at": "/on", "kind": "'core:Action'" },
+    { "in": "app:Button", "at": "/value", "kind": "'core:Expression'" },
+    { "in": "app:Button", "at": "/icon", "kind": "'app:Glyph'" },
     { "in": "app:List", "at": "/on_select", "kind": "'core:Action'" },
+    { "in": "app:List", "at": "/filter", "kind": "'core:Expression'" },
     { "at": "/parts/*/visible", "kind": "'core:Expression'" },
     { "at": "/parts/*/enabled", "kind": "'core:Expression'" },
     { "in": "app:Text", "at": "/value", "kind": "'core:Expression'" },
+    { "in": "app:Icon", "at": "/name", "kind": "'app:Glyph'" },
     { "in": "app:Image", "at": "/src", "kind": "'core:Expression'" },
-    { "at": "/parts/*/check/*/must", "kind": "'core:Expression'" }
+    { "at": "/parts/*/check/*/must", "kind": "'core:Expression'" },
+    { "in": "app:Video", "at": "/src", "kind": "'core:Expression'" },
+    { "in": "app:Video", "at": "/poster", "kind": "'core:Expression'" },
+    { "in": "app:Audio", "at": "/src", "kind": "'core:Expression'" },
+    { "at": "/parts/*/style", "kind": "'app:Style'" },
+    { "at": "/parts/*/style/*/when", "kind": "'core:Expression'" },
+    { "in": "app:Design", "at": "/app", "kind": "'app:Style'" },
+    { "in": "app:Design", "at": "/variables", "kind": "'app:Style'" },
+    { "in": "app:Design", "at": "/kinds/*", "kind": "'app:Style'" },
+    { "in": "app:Design", "at": "/styles/*", "kind": "'app:Style'" },
+    { "in": "app:Design", "at": "/keyframes/*/*", "kind": "'app:Style'" }
   ],
   "values": [
     { "name": "screens", "is": "root.parts.filter(p, p.kind == 'app:Screen')" },
-    { "name": "containers", "is": "['app:Row', 'app:Column', 'app:Card', 'app:Tabs']" }
+    { "name": "containers", "is": "['app:Row', 'app:Column', 'app:Card', 'app:Tabs', 'app:Modal']" }
   ],
   "phases": ["references"],
   "graphs": [
@@ -38,7 +61,7 @@
       "name": "up",
       "nodes": "/parts/*",
       "key": "self.id",
-      "edges": "root.parts.filter(p, (has(p.children) && self.id in p.children) || (has(p.tabs) && p.tabs.exists(t, t.child == self.id))).map(p, p.id)"
+      "edges": "root.parts.filter(p, (has(p.children) && self.id in p.children) || (has(p.tabs) && p.tabs.exists(t, t.child == self.id)) || (has(p.template) && p.template == self.id)).map(p, p.id)"
     }
   ]
 }

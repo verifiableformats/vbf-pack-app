@@ -1,16 +1,32 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Button",
-  "description": "A button that does one action.",
+  "description": "A button that does one action: words, an icon, or both.",
   "type": "object",
-  "required": ["id", "kind", "label", "on"],
+  "required": ["id", "kind", "on"],
   "additionalProperties": false,
   "properties": {
     "id": true,
     "kind": { "const": "app:Button" },
     "label": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" },
+    "value": {
+      "type": "object",
+      "description": "Words worked out when the screen shows, such as the count of a cart, instead of label."
+    },
+    "icon": { "description": "An icon before the words, checked as app:Glyph." },
+    "label_hidden": {
+      "type": "boolean",
+      "description": "Shows the icon alone; the words stay for assistive technology."
+    },
+    "variant": {
+      "enum": ["primary", "secondary", "plain"],
+      "description": "How much it stands out: primary for the main action of a screen, filled with the accent; secondary, the default, outlined; plain, words alone, like a link."
+    },
     "on": { "type": "object", "description": "The action, checked as core:Action." },
     "enabled": { "type": "object", "description": "Pressable only while this expression is true." },
-    "visible": { "type": "object", "description": "Shown only while this expression is true." }
-  }
+    "visible": { "type": "object", "description": "Shown only while this expression is true." },
+    "style": { "description": "How it looks, checked as app:Style." }
+  },
+  "oneOf": [{ "required": ["label"] }, { "required": ["value"] }],
+  "dependentRequired": { "label_hidden": ["icon"] }
 }

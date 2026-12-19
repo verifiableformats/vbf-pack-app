@@ -30,6 +30,7 @@
           "says": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S" }
         }
       }
-    }
+    },
+    "style": { "description": "How it looks, checked as app:Style." }
   }
 }

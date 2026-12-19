@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Icon",
+  "description": "A small picture: an icon of the shared set, named the same on every device, or one drawn as a path.",
+  "type": "object",
+  "required": ["id", "kind", "name"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "app:Icon" },
+    "name": {
+      "description": "The picture, checked as app:Glyph: a name of the shared set, or { \"path\": ... }."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "\\S",
+      "description": "Words for who cannot see it; without them, the icon is decoration."
+    },
+    "visible": { "type": "object", "description": "Shown only while this expression is true." },
+    "style": { "description": "How it looks, checked as app:Style." }
+  }
+}

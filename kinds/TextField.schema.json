@@ -9,6 +9,16 @@
     "id": true,
     "kind": { "const": "app:TextField" },
     "label": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S" },
+    "placeholder": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Words shown inside the empty field, such as an example of what to write."
+    },
+    "label_hidden": {
+      "type": "boolean",
+      "description": "True to keep the label only for assistive technology, for a field whose purpose shows otherwise, such as a search box."
+    },
     "bind": {
       "type": "string",
       "pattern": "^(/[a-z][a-z0-9_]{0,39}){1,8}$",
@@ -34,6 +44,7 @@
           "says": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S" }
         }
       }
-    }
+    },
+    "style": { "description": "How it looks, checked as app:Style." }
   }
 }
