@@ -27,6 +27,15 @@
     "origin": "VBF 0: a screen names one of the file's roles."
   },
   {
+    "id": "app.screen.path",
+    "strength": "craft",
+    "target": "app:Screen",
+    "phase": "references",
+    "check": "!has(self.path) || size(screens.filter(s, has(s.path) && s.path == self.path)) == 1",
+    "says": "Another screen has the same address.",
+    "origin": "VBF 0: each screen has an address of its own, so a link opens one screen."
+  },
+  {
     "id": "app.screen.child",
     "strength": "craft",
     "target": "app:Screen",

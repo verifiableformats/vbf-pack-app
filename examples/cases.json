@@ -1,7 +1,11 @@
 {
   "description": "Examples of the app pack. Each file in pass/ has no problem; each file in fail/ has exactly the problems listed.",
   "cases": [
-    { "file": "pass/smallest.vbf.json", "valid": true, "note": "One screen with one text." },
+    {
+      "file": "pass/smallest.vbf.json",
+      "valid": true,
+      "note": "One screen with one text."
+    },
     {
       "file": "pass/styled.vbf.json",
       "valid": true,
@@ -356,6 +360,35 @@
       "valid": false,
       "problems": ["app.shape"],
       "note": "An icon named outside the shared set."
+    },
+    {
+      "file": "pass/addresses.vbf.json",
+      "valid": true,
+      "note": "Screens at their own addresses, with words and a picture for link previews, and an icon in the design."
+    },
+    {
+      "file": "fail/screen-path-duplicate.vbf.json",
+      "valid": false,
+      "problems": ["app.screen.path"],
+      "note": "Two screens at the same address."
+    },
+    {
+      "file": "fail/screen-path-shape.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "An address with capital letters and a closing slash."
+    },
+    {
+      "file": "fail/screen-image-parent.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "A preview picture outside the file's folder."
+    },
+    {
+      "file": "fail/design-icon-address.vbf.json",
+      "valid": false,
+      "problems": ["app.shape"],
+      "note": "An icon that is a script, not a picture."
     }
   ]
 }

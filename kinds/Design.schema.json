@@ -8,6 +8,12 @@
   "properties": {
     "id": true,
     "kind": { "const": "app:Design" },
+    "icon": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^(https://[^\\s\"'<>()]+|[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*)$",
+      "description": "The icon of the app or site: a square picture beside the VBF file, by its path, or an https address."
+    },
     "variables": {
       "type": "object",
       "maxProperties": 120,
