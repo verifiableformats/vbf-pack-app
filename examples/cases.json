@@ -364,7 +364,7 @@
     {
       "file": "pass/addresses.vbf.json",
       "valid": true,
-      "note": "Screens at their own addresses, with words and a picture for link previews, and an icon in the design."
+      "note": "Screens at their own addresses, with words and a picture for link previews, an icon in the design, and words that rise as they scroll into view."
     },
     {
       "file": "fail/screen-path-duplicate.vbf.json",

@@ -45,7 +45,9 @@ list may hold only `when` an expression is true, such as an outline on the chose
 `item`. The design holds the app's `variables`, read with `var(--name)`; the style of the `app` itself; the style each
 part of a kind starts from (`kinds`); named `styles`; `keyframes` for animations; and the `fonts` it loads, each from an
 https address. Selectors are left out: each part says what it uses. A value never loads an address (`url()` and
-`@import`), so the only calls a design makes are its fonts.
+`@import`), so the only calls a design makes are its fonts. Animations and transitions play only for people who have not
+asked for less motion, an animation may follow the part scrolling into view (`animationTimeline: "view()"`), and a part
+may morph from one screen to the next (`viewTransitionName`).
 
 ```json
 {
